@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.programacion4.unidad4ej6.config.exceptions.CustomException;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 
 import java.time.Instant;
 import java.util.List;
@@ -43,6 +44,30 @@ public class GlobalExceptionHandler {
 
         BaseResponse<Object> response = BaseResponse.builder()
                 .message("Error de validación")
+                .errors(errors)
+                .timestamp(Instant.now().toString())
+                .build();
+
+        return ResponseEntity.badRequest().body(response);
+    }
+
+    /**
+     * Maneja errores de deserialización JSON (como enums inválidos)
+     * @param ex La excepción de mensaje no legible
+     * @return La respuesta HTTP con el estado 400
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<BaseResponse<Object>> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
+        List<String> errors = List.of("Valor inválido en el JSON. Verifique los tipos de datos enviados");
+
+        String message = "Error en el formato de los datos";
+        if (ex.getMessage() != null && ex.getMessage().contains("TipoMovimiento")) {
+            message = "Tipo de movimiento inválido";
+            errors = List.of("Valores permitidos: ENTRADA, SALIDA");
+        }
+
+        BaseResponse<Object> response = BaseResponse.builder()
+                .message(message)
                 .errors(errors)
                 .timestamp(Instant.now().toString())
                 .build();

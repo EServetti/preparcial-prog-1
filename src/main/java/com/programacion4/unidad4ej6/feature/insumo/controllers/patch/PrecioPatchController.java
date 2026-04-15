@@ -20,13 +20,13 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/productos/estanteria/")
+@RequestMapping("/insumos/")
 @AllArgsConstructor
-public class PrecioUpdateController {
+public class PrecioPatchController {
 
     private final IInsumoUpdatePrecioService insumoUpdatePrecioService;
 
-    @PatchMapping("/{id}/precio")
+    @PatchMapping("/precio/{id}")
     public ResponseEntity<BaseResponse<InsumoResponseDTO>> updatePrecio(
         @PathVariable Long id,
         @Valid @RequestBody PrecioUpdateDTO dto

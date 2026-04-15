@@ -1,4 +1,4 @@
-package com.programacion4.unidad4ej6.feature.insumo.controllers.delete;
+package com.programacion4.unidad4ej6.feature.insumo.controllers.get;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,12 +13,23 @@ import org.springframework.http.HttpStatus;
 
 import lombok.AllArgsConstructor;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/insumos")
 @AllArgsConstructor
 public class InsumoGetController {
 
     private final IInsumoGetService insumoGetService;
+
+    @GetMapping
+    public ResponseEntity<BaseResponse<List<InsumoResponseDTO>>> getInsumos() {
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(BaseResponse.ok(
+                        insumoGetService.getInsumos(),
+                        "Insumos encontrados correctamente"
+                        ));
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<BaseResponse<InsumoResponseDTO>> getInsumo(

@@ -19,7 +19,7 @@ public class InsumoRecoveryController {
 
     private final InsumoRecoveryService insumoRecoveryService;
 
-    @PutMapping("/{id}/recovery")
+    @PutMapping("/recovery/{id}")
     public ResponseEntity<BaseResponse<Void>> recoveryInsumo(
         @PathVariable Long id
     ) {

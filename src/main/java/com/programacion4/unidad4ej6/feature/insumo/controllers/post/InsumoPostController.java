@@ -20,7 +20,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/insumos")
 @AllArgsConstructor
-public class InsumoCreateController {
+public class InsumoPostController {
 
     private final IInsumoCreateService insumoCreateService;
 
@@ -29,7 +29,7 @@ public class InsumoCreateController {
         @Valid @RequestBody InsumoCreateDTO dto
     ) {
         InsumoResponseDTO insumoResponseDTO = insumoCreateService.createInsumo(dto);
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+        return ResponseEntity.status(HttpStatus.CREATED)
         .body(
             BaseResponse.ok(
                 insumoResponseDTO, 

@@ -18,13 +18,11 @@ public class MovimientoStockMapper {
     }
 
     public static MovimientoStock toEntity(MovimientoStockDTO dto, Insumo insumo) {
-        MovimientoStock movimientoStock = MovimientoStock.builder()
+        return MovimientoStock.builder()
                 .cantidad(dto.getCantidad())
                 .tipo(dto.getTipoMovimiento())
                 .fecha(LocalDateTime.now())
                 .insumo(insumo)
                 .build();
-
-        return new MovimientoStock();
     }
 }
